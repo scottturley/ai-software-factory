@@ -1,0 +1,36 @@
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+
+# Editor-local files
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+*.local
+secrets/
+
+# Transient output
+*.log
+.cache/
+tmp/
+temp/
+coverage/
+
+# Generated build and dependency output
+build/
+dist/
+node_modules/
+.venv/
+__pycache__/
+target/
+
+# Local AI-tool state
+.codex/
+.claude/
