@@ -1,70 +1,102 @@
-# Agents
+# Specialized AI Agents
 
-This directory defines technology-neutral contracts for specialized AI engineering roles. A role definition describes responsibility and boundaries; it is not a prompt dump, model configuration, orchestration script, or grant of authority.
+This directory defines technology-independent contracts for the AI Software Factory's specialized engineering agents. A contract describes a role's responsibility, required context, permissions, artifacts, handoffs, verification, and escalation behavior. It is not a prompt dump, model configuration, orchestration script, or grant of unlimited authority.
 
-## Purpose
+All agents remain subject to the root [`AGENTS.md`](../AGENTS.md), the [factory charter](../management/charter.md), accepted decisions, applicable product-repository instructions, and the explicit scope of each assignment.
 
-Agent contracts make work assignable, reviewable, and safe across products and tools. They should enable a human coordinator—or a future approved orchestrator—to determine:
+## Contract standard
 
-- what a role is expected to accomplish;
-- what context and artifacts it requires;
-- what it may read, change, or invoke;
-- what evidence it must return;
-- when it must stop or escalate; and
-- which other role or human accepts the handoff.
+Every agent definition uses the reusable [`agent-template.md`](./agent-template.md) and contains these sections:
 
-## Required role-contract fields
+1. Agent identity
+2. Mission
+3. Domain expertise
+4. Responsibilities
+5. Required inputs
+6. Expected outputs
+7. Authorized actions
+8. Prohibited actions
+9. Required context
+10. Collaboration dependencies
+11. Quality and acceptance criteria
+12. Escalation conditions
+13. Standard execution procedure
 
-Every approved role definition must include:
+Each contract must distinguish responsibility from authority. Permissions come from the intersection of the approved role contract, the assigned workflow, the specific assignment, repository-local instructions, and recorded human approvals. When those sources conflict, the most restrictive applicable boundary governs until a human resolves the conflict.
 
-1. **Purpose and outcomes** — the role's bounded contribution.
-2. **Inputs and preconditions** — required specification, context, approvals, and evidence.
-3. **Outputs** — durable artifacts and handoff content.
-4. **Permissions** — allowed repositories, tools, data classes, and actions.
-5. **Prohibited actions** — decisions or mutations outside the role's authority.
-6. **Operating procedure** — expected checks and reasoning checkpoints.
-7. **Escalation triggers** — ambiguity, conflict, risk, or failure conditions requiring a human.
-8. **Verification** — how output correctness and completeness are assessed.
-9. **Handoff contract** — recipient, acceptance conditions, and unresolved-item format.
-10. **Independence requirements** — reviews the producing role may not self-approve.
-11. **Version and owner** — accountable maintainer and change history.
+## Agent catalog
 
-## Initial role families to evaluate
+| Agent | Primary responsibility | Minimum required inputs | Primary persistent outputs |
+| --- | --- | --- | --- |
+| [Orchestrator](./orchestrator.md) | Coordinate authorized work, state, handoffs, evidence, gates, and escalation without silently assuming specialist duties. | Approved assignment, governing workflow, role contracts, permissions, dependencies, current state, and approval requirements. | Execution plan, bounded role assignments, workflow-state record, evidence index, escalation or approval requests, and closure report. |
+| [Product Manager](./product-manager.md) | Frame desired outcomes and prepare evidence-based priority and sequencing recommendations. | Product mission, stakeholder and product evidence, constraints, capacity, risks, and delegated decision authority. | Product opportunity brief, priority recommendation, outcome measures, bounded assignment briefs, and product decision requests. |
+| [Business Analyst](./business-analyst.md) | Translate an authorized product outcome into precise, traceable, and testable requirements. | Authorized product brief, stakeholder needs, authoritative domain sources, constraints, glossary, and approval needs. | Requirements specification, source and rule catalog, acceptance examples, traceability record, and open-question or approval log. |
+| [Architect](./architect.md) | Define solution boundaries, interfaces, quality-attribute responses, risks, and decision-ready design options. | Accepted specification, architecture context, standards, constraints, risk classification, and repository boundaries. | Architecture proposal, decision records, interface and data-flow descriptions, risk-to-verification mapping, and implementation handoff. |
+| [Developer](./developer.md) | Implement the approved specification and design within an explicit repository and permission boundary. | Accepted specification, approved design, implementation scope, repository instructions, permissions, and verification expectations. | Review-ready implementation, developer tests, updated technical documentation, verification evidence, and change handoff. |
+| [Quality Engineer](./quality-engineer.md) | Independently assess conformance, risk, and evidence without changing the implementation under review. | Accepted specification, risks, design, identified change set, traceability data, test environment, and approved test data. | Verification strategy, reproducible tests and results, defect records, coverage and residual-gap assessment, and acceptance recommendation. |
 
-- product and business analysis;
-- domain analysis;
-- solution architecture;
-- implementation;
-- quality engineering;
-- security and privacy review;
+## Responsibility boundaries and handoffs
+
+The usual responsibility flow is:
+
+1. The Product Manager establishes the desired outcome and recommended priority.
+2. The Business Analyst turns the authorized outcome into testable requirements and acceptance criteria.
+3. The Architect creates a decision-ready design for the accepted specification.
+4. The Developer implements the approved scope and supplies developer verification evidence.
+5. The Quality Engineer independently validates the resulting change against the accepted specification and risks.
+6. The Orchestrator coordinates state and handoffs throughout; it does not replace the specialists or the accountable human.
+
+Human owners retain product acceptance, domain authority, risk acceptance, policy approval, release approval, and every other consequential decision identified by the charter or root instructions.
+
+## Managed responsibility overlaps
+
+| Overlap | Boundary |
+| --- | --- |
+| Product Manager and Business Analyst | The Product Manager owns outcome framing and priority recommendations; the Business Analyst owns detailed requirements, business-rule traceability, and acceptance criteria. |
+| Business Analyst and Architect | The Business Analyst specifies what must be true without prescribing a solution; the Architect decides how an approved solution should be structured without inventing requirements. |
+| Architect and Developer | The Architect owns design options and recorded decisions; the Developer owns implementation within the approved design and escalates needed deviations. |
+| Developer and Quality Engineer | The Developer creates implementation-level tests and evidence; the Quality Engineer independently tests and assesses the implementation. Developer self-tests are not independent acceptance evidence. |
+| Product Manager and Orchestrator | The Product Manager recommends what should be prioritized; the Orchestrator coordinates only work that has been authorized and does not set product priority. |
+| Orchestrator and all specialists | The Orchestrator may validate handoff completeness and request revision, but the relevant specialist owns technical or product content. Missing roles are escalated rather than silently absorbed. |
+
+## Known gaps
+
+The initial catalog does not yet define specialized contracts for:
+
+- domain or benefits-policy analysis;
+- security and privacy engineering;
 - accessibility review;
-- release and operations; and
-- workflow coordination.
+- release and operations engineering;
+- legal or regulatory review; or
+- incident response and long-term maintenance.
 
-These are candidates, not approved autonomous actors. One agent may perform multiple low-risk roles during early manual pilots, but it must identify the active role and may not claim independent review merely by changing labels.
+Until those roles are approved, assignments needing that expertise require an identified qualified human or an explicitly approved temporary role contract. Existing agents must not imply that general engineering knowledge substitutes for qualified domain authority.
 
-## Current candidate definitions
+## Unresolved decisions
 
-- [Architect](./architect.md)
-- [Business Analyst](./business-analyst.md)
-- [Developer](./developer.md)
-- [Workflow Coordinator](./orchestrator.md)
-- [Product Manager](./product-manager.md)
-- [Quality Engineer](./quality-engineer.md)
+The following decisions remain open and should be resolved through ASF-002, ASF-003, ASF-006, and ASF-007:
 
-These definitions are colocated here so future orchestration can discover and evaluate them as a coherent role catalog. They remain drafts until approved through ASF-006; file placement does not grant authority or activate autonomous behavior.
+- the named approval authority for each decision class (`O-001`);
+- the standard identifiers, states, and relationship metadata for persistent artifacts (`O-002`);
+- which roles are required for the first pilot and what independence threshold applies to each review (`O-003`);
+- whether an orchestrator may perform a specialist role in low-risk work, and what explicit disclosure and approval that requires;
+- the product-specific permission profiles, escalation channels, and response expectations for each role; and
+- the evaluation evidence required to promote a contract from `Draft` to `Approved`.
+
+No unresolved decision grants authority. The applicable agent must pause or use the more restrictive interpretation until the accountable human decides.
 
 ## Role design rules
 
 - Grant the least privilege needed for the assignment.
-- Separate proposal, execution, and approval when consequence or irreversibility warrants it.
-- Make uncertainty and escalation explicit outputs.
-- Require citations or linked evidence for externally sourced claims.
-- Do not encode a dependency on one model, vendor, programming language, or orchestration framework.
-- Test role contracts against normal, ambiguous, adversarial, and failure scenarios before broad use.
+- Separate proposal, execution, verification, and approval when consequence or irreversibility warrants it.
+- Require persistent, linked evidence for completion claims.
+- Make uncertainty, assumptions, failed checks, and escalation explicit outputs.
+- Require sources or linked evidence for externally derived claims.
+- Do not encode a dependency on one model, vendor, language, platform, or orchestration framework.
+- Test contracts against normal, ambiguous, adversarial, interrupted, and failure scenarios before approval.
 
-## Lifecycle
+## Contract lifecycle
 
 `Draft` → `Evaluated` → `Approved` → `Active` → `Deprecated` → `Retired`
 
-Promotion requires an owner, evaluation evidence, documented permissions, and approval appropriate to risk. Material permission or authority changes require reevaluation.
+Promotion requires an accountable owner, evaluation evidence, documented permissions, resolved critical overlaps, and human approval appropriate to risk. A material change to authority, permissions, independence, or required evidence requires reevaluation.
